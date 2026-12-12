@@ -1,0 +1,6 @@
+torch>=2.1
+numpy
+opencv-python
+mediapipe>=0.10
+gradio>=4.0
+tqdm
