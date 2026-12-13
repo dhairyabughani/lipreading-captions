@@ -2,10 +2,14 @@
 
 A deep-learning model that reads lips from **silent video** and turns them into **text captions** (with an optional `.srt` subtitle file).
 
+![Demo: silent GRID clip in, captions out](assets/demo.gif)
+
+*Demo on a clip from a validation speaker (never seen in training).*
+
 **Pipeline:** video -> face/lip detection (MediaPipe) -> 64x128 grayscale mouth crops -> 3D-CNN -> Bi-GRU -> CTC -> text.
 The architecture follows [LipNet](https://arxiv.org/abs/1611.01599) (Assael et al., 2016).
 
-> **Status:** code complete; results table below is to be filled in after you train. See [Limitations](#limitations) before judging the demo.
+> > **Status:** trained baseline (GRID, 6 speakers) with results below. See [Limitations](#limitations) before judging the demo.
 
 ## Setup
 
@@ -58,7 +62,7 @@ python app.py --ckpt checkpoints/best.pt        # Gradio web demo
 |---|---|---|---|---|
 | 3D-CNN + BiGRU + CTC (this repo) | GRID, 6 speakers, 60 epochs (best @ epoch 54) | validation: unseen speakers s1, s2, s20, s22 | 39.2% | 22.9% |
 
-Add a demo GIF here once the app works.
+
 
 ## Limitations
 - Trained on only 6 speakers, so the model overfits (train loss ~0.04 vs. validation WER ~39%). Accuracy on unseen speakers would improve substantially with more training speakers, as in the original LipNet setup. The checkpoint was selected on this same validation set, so the reported numbers are validation, not held-out test, results.
