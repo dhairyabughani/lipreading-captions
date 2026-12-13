@@ -54,14 +54,14 @@ python app.py --ckpt checkpoints/best.pt        # Gradio web demo
 
 ## Results
 
-| Model | Split | WER | CER |
-|---|---|---|---|
-| 3D-CNN + BiGRU + CTC (this repo) | unseen speakers | _fill in_ | _fill in_ |
+| Model | Training data | Eval split | WER | CER |
+|---|---|---|---|---|
+| 3D-CNN + BiGRU + CTC (this repo) | GRID, 6 speakers, 60 epochs (best @ epoch 54) | validation: unseen speakers s1, s2, s20, s22 | 39.2% | 22.9% |
 
 Add a demo GIF here once the app works.
 
 ## Limitations
-
+- Trained on only 6 speakers, so the model overfits (train loss ~0.04 vs. validation WER ~39%). Accuracy on unseen speakers would improve substantially with more training speakers, as in the original LipNet setup. The checkpoint was selected on this same validation set, so the reported numbers are validation, not held-out test, results.
 - Trained on **GRID**: short, fixed-grammar sentences (command-colour-preposition-letter-digit-adverb) with a small vocabulary. It will **not** transcribe arbitrary speech.
 - Works best on frontal, well-lit faces at roughly GRID framing. Pose, lighting, beards, and new speakers hurt accuracy.
 - Many sounds look identical on the lips (e.g. p/b/m), so open-vocabulary lip reading is inherently ambiguous.
