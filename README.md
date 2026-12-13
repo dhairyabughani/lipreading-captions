@@ -5,6 +5,7 @@ A deep-learning model that reads lips from **silent video** and turns them into 
 ![Demo: silent GRID clip in, captions out](assets/demo.gif)
 
 *Demo on a clip from a validation speaker (never seen in training).*
+*Reference: "bin blue at f two now" → model output: "place blue an j two soon". Not perfect (≈39% WER overall), which is why the results below are reported honestly.*
 
 **Pipeline:** video -> face/lip detection (MediaPipe) -> 64x128 grayscale mouth crops -> 3D-CNN -> Bi-GRU -> CTC -> text.
 The architecture follows [LipNet](https://arxiv.org/abs/1611.01599) (Assael et al., 2016).
