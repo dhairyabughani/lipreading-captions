@@ -1,5 +1,7 @@
 # Lip Reading -> Captions
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dhairyabughani/lipreading-captions/blob/main/notebooks/demo.ipynb)
+
 A deep-learning model that reads lips from **silent video** and turns them into **text captions** (with an optional `.srt` subtitle file).
 
 ![Demo: silent GRID clip in, captions out](assets/demo.gif)
