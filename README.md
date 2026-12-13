@@ -12,6 +12,15 @@ The architecture follows [LipNet](https://arxiv.org/abs/1611.01599) (Assael et a
 
 > > **Status:** trained baseline (GRID, 6 speakers) with results below. See [Limitations](#limitations) before judging the demo.
 
+## Run it yourself
+
+1. Clone this repo and install requirements: `pip install -r requirements.txt`
+2. Download `best.pt` from [Hugging Face – Dhairya11/lipreading-grid](https://huggingface.co/Dhairya11/lipreading-grid) and put it in a folder named `checkpoints/`.
+3. Caption a video: `python infer.py --ckpt checkpoints/best.pt --video your_clip.mp4 --srt captions.srt`
+4. Or launch the web demo: `python app.py --ckpt checkpoints/best.pt`
+
+The model was trained on GRID, so it works on GRID-style clips (frontal face, fixed sentence grammar), not on arbitrary speech.
+
 ## Setup
 
 ```bash
