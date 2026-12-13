@@ -32,7 +32,7 @@ MODEL_DIR = os.path.join(os.path.expanduser("~"), ".cache", "lipreading")
 
 def read_frames(path: str, target_fps: int = FPS):
     """Read a video and resample it to target_fps. Returns a list of BGR frames and the source fps."""
-      if not os.path.exists(path):
+    if not os.path.exists(path):
         raise FileNotFoundError(f"Video file not found: {path}")
     cap = cv2.VideoCapture(path)
     src_fps = cap.get(cv2.CAP_PROP_FPS) or target_fps
